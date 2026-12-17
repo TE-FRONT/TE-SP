@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <title>we pay</title>
+  </head>
+  <body>
+    <div class="container">
+      <section class="wepay-wrapper">
+        <h3 class="section-title">How to subscribe to WE Pay wallet</h3>
+        <div class="row">
+          <div
+            class="align-items-center col-5 col-sm-3 col-lg-6 d-flex justify-content-center mx-auto"
+          >
+            <button popovertarget="video-popup" class="popup-btn">
+              <img src="assets/iPhone.png" alt="Play" class="img-fluid" />
+            </button>
+
+            <div id="video-popup" popover class="video-popup-container essam">
+              <div class="video-popup-header">
+                <h3 class="video-popup-title">Subscribe WE Pay</h3>
+
+                <button
+                  class="close-btn bg-transparent border-0"
+                  popovertarget="video-popup"
+                  popovertargetaction="hide"
+                  aria-label="Close popup"
+                >
+                  <img src="assets/close.svg" alt="Close" />
+                </button>
+              </div>
+
+              <div class="video-wrapper">
+                <iframe
+                  class="video-iframe"
+                  src="https://www.youtube.com/embed/wjLaOPRVC1U?si=TaoG0EFknLofSuxG"
+                  title="YouTube video player"
+                  frameborder="0"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <ul class="step-info-list p-0 mb-0">
+              <li class="step-info-item">
+                <div class="step-info-content">
+                  <h3 class="step-info-num">01.</h3>
+                  <h3 class="step-info-title">Visit the nearest WE store</h3>
+                  <p class="step-info-desc">
+                    Visit the nearest WE store with your valid national ID and
+                    SIM card registered under your name.
+                  </p>
+                </div>
+              </li>
+
+              <li class="step-info-item">
+                <div class="step-info-content">
+                  <h3 class="step-info-num">02.</h3>
+                  <h3 class="step-info-title">Fill in the subscription</h3>
+                  <p class="step-info-desc">
+                    Ask the customer service representative to subscribe to the
+                    required service.
+                  </p>
+                </div>
+              </li>
+
+              <li class="step-info-item">
+                <div class="step-info-content">
+                  <h3 class="step-info-num">03.</h3>
+                  <h3 class="step-info-title">Verify your identity</h3>
+                  <p class="step-info-desc">
+                    Open the app and choose Activate Account. Fill in your data
+                    including (Full Name – National ID No – Active WE Mobile
+                    Number), and accept the terms and conditions.
+                  </p>
+                </div>
+              </li>
+
+              <li class="step-info-item">
+                <div class="step-info-content">
+                  <h3 class="step-info-num">04.</h3>
+                  <h3 class="step-info-title">Activation SMS</h3>
+                  <p class="step-info-desc">
+                    An SMS will be sent to your mobile phone to activate the
+                  </p>
+                </div>
+              </li>
+
+              <li class="step-info-item">
+                <div class="step-info-content">
+                  <h3 class="step-info-num">05.</h3>
+                  <h3 class="step-info-title">Create your PIN number</h3>
+                  <p class="step-info-desc">
+                    Create a new six-digit PIN number (do not use repeated
+                    digits, such as 5555). This Pin will be used in all
+                    transactions performed via the App
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const videoPopup = document.querySelector("#video-popup");
+      const iframe = videoPopup.querySelector(".video-iframe");
+      const videoUrl = iframe.src;
+      let previousOverflow = "";
+
+      videoPopup.addEventListener("toggle", () => {
+        if (videoPopup.matches(":popover-open")) {
+          previousOverflow = document.documentElement.style.overflow;
+          document.documentElement.style.overflow = "hidden";
+          iframe.src = videoUrl;
+        } else {
+          document.documentElement.style.overflow = previousOverflow;
+
+          iframe.src = "about:blank";
+        }
+      });
+    </script>
+  </body>
+</html>
